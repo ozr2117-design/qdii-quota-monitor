@@ -14,6 +14,10 @@ on:
     - cron: '30 12 * * 1-5'
   workflow_dispatch: # 随时可在网页或命令行手动一键触发
 
+concurrency:
+  group: update-qdii-data
+  cancel-in-progress: false
+
 jobs:
   update-data:
     runs-on: ubuntu-latest
@@ -46,4 +50,4 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
           git commit -m "Auto update fund quota data [skip ci]" || exit 0
-          git push
+          git push || (git pull --rebase -X ours origin main && git push)
