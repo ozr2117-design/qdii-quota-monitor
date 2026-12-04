@@ -609,7 +609,7 @@ def send_pushplus_notification(changes, time_str):
         <p style="color: #666; font-size: 13px;">检测时间：{time_str} | 监控标的：59只主流标普/纳指</p>
         {"".join(html_items)}
         <p style="margin-top: 15px; font-size: 13px; color: #888;">
-            👉 手机网页随时查看完整明细：<a href="https://qdii-quota-monitor.streamlit.app">qdii-quota-monitor.streamlit.app</a>
+            👉 手机网页随时查看完整明细：<a href="https://qdii-quota-monitor.ozr2117.workers.dev">qdii-quota-monitor.ozr2117.workers.dev</a>
         </p>
     </div>
     """
