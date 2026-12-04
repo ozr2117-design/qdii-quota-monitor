@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>小鸡观察基地 · QDII 场外额度实时雷达</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐣</text></svg>" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-page: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #fbfbfd;
+      --bg-control: #f8fafc;
+      --bg-table-wrapper: #ffffff;
+      --bg-table-th: #f1f5f9;
+      --bg-table-even: #f8fafc;
+      --bg-table-hover: #e2e8f0;
+
+      --text-primary: #1d1d1f;
+      --text-secondary: #515154;
+      --text-muted: #6e6e73;
+      --text-table: #1e293b;
+      --text-table-th: #334155;
+
+      --border-card: rgba(0, 0, 0, 0.08);
+      --border-table-outer: #cbd5e1;
+      --border-table-row: #e2e8f0;
+      --border-table-col: #f1f5f9;
+      --border-table-th: #94a3b8;
+
+      --btn-sec-bg: #f0f0f5;
+      --btn-sec-text: #1d1d1f;
+      --btn-sec-border: rgba(0, 0, 0, 0.08);
+
+      --shadow-hero: 0 4px 20px rgba(0, 0, 0, 0.03);
+      --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.02);
+      --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+      --color-code: #0284c7;
+      --color-green: #15803d;
+      --color-red: #dc2626;
+      --color-orange: #a16207;
+      --accent-blue: #0071e3;
+
+      --badge-green-bg: #f0fdf4;
+      --badge-green-text: #15803d;
+      --badge-green-border: #bbf7d0;
+
+      --badge-orange-bg: #fefce8;
+      --badge-orange-text: #a16207;
+      --badge-orange-border: #fef08a;
+
+      --badge-red-bg: #fef2f2;
+      --badge-red-text: #b91c1c;
+      --badge-red-border: #fecaca;
+
+      --badge-gray-bg: #f1f5f9;
+      --badge-gray-text: #64748b;
+      --badge-gray-border: #cbd5e1;
+
+      --badge-channel-bg: #fffbeb;
+      --badge-channel-text: #92400e;
+      --badge-channel-border: #fde68a;
+
+      --badge-blue-bg: #eff6ff;
+      --badge-blue-text: #1d4ed8;
+      --badge-blue-border: #dbeafe;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0f1012;
+        --bg-card: #1c1d22;
+        --bg-card-subtle: #212228;
+        --bg-control: #18191e;
+        --bg-table-wrapper: #1c1d22;
+        --bg-table-th: #262831;
+        --bg-table-even: #18191e;
+        --bg-table-hover: #2c2f3a;
+
+        --text-primary: #f5f5f7;
+        --text-secondary: #a1a1a6;
+        --text-muted: #86868b;
+        --text-table: #e2e8f0;
+        --text-table-th: #cbd5e1;
+
+        --border-card: rgba(255, 255, 255, 0.1);
+        --border-table-outer: #383b46;
+        --border-table-row: #292b34;
+        --border-table-col: #21232b;
+        --border-table-th: #4b4f5e;
+
+        --btn-sec-bg: #2c2e35;
+        --btn-sec-text: #f5f5f7;
+        --btn-sec-border: rgba(255, 255, 255, 0.12);
+
+        --shadow-hero: 0 4px 24px rgba(0, 0, 0, 0.45);
+        --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35);
+        --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.55);
+
+        --color-code: #38bdf8;
+        --color-green: #4ade80;
+        --color-red: #f87171;
+        --color-orange: #fbbf24;
+        --accent-blue: #38bdf8;
+
+        --badge-green-bg: rgba(34, 197, 94, 0.15);
+        --badge-green-text: #4ade80;
+        --badge-green-border: rgba(74, 222, 128, 0.3);
+
+        --badge-orange-bg: rgba(234, 179, 8, 0.15);
+        --badge-orange-text: #facc15;
+        --badge-orange-border: rgba(250, 204, 21, 0.3);
+
+        --badge-red-bg: rgba(239, 68, 68, 0.15);
+        --badge-red-text: #f87171;
+        --badge-red-border: rgba(248, 113, 113, 0.3);
+
+        --badge-gray-bg: rgba(148, 163, 184, 0.14);
+        --badge-gray-text: #cbd5e1;
+        --badge-gray-border: rgba(148, 163, 184, 0.25);
+
+        --badge-channel-bg: rgba(245, 158, 11, 0.15);
+        --badge-channel-text: #fbbf24;
+        --badge-channel-border: rgba(251, 191, 36, 0.3);
+
+        --badge-blue-bg: rgba(59, 130, 246, 0.15);
+        --badge-blue-text: #60a5fa;
+        --badge-blue-border: rgba(96, 165, 250, 0.3);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      max-width: 1440px;
+      width: 95%;
+      margin: 0 auto;
+      padding: 20px 0 40px 0;
+    }
+    @media screen and (max-width: 768px) {
+      .container {
+        width: 100%;
+        padding: 12px 14px 32px 14px;
+      }
+    }
+
+    /* Hero Banner */
+    .apple-hero-banner {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: var(--shadow-hero);
+    }
+    .apple-hero-body { padding: 30px 20px 26px 20px; }
+    .apple-hero-headline {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin: 0 0 10px 0;
+    }
+    .apple-hero-subhead {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin: 0 0 18px 0;
+    }
+    @media screen and (max-width: 768px) {
+      .apple-hero-body { padding: 22px 14px 18px 14px; }
+      .apple-hero-headline { font-size: 27px; margin-bottom: 8px; }
+      .apple-hero-subhead { font-size: 14px; margin-bottom: 14px; }
+    }
+    .apple-hero-ctas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .apple-btn-blue {
+      background: #0071e3;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 20px;
+      border-radius: 980px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 113, 227, 0.25);
+    }
+    .apple-btn-secondary {
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-text);
+      border: 1px solid var(--btn-sec-border);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 980px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .refresh-btn {
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .refresh-btn:hover { opacity: 0.85; }
+    .refresh-btn:active { transform: scale(0.97); }
+    .refresh-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Stats Grid */
+    .apple-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0 20px 0;
+    }
+    @media screen and (max-width: 768px) {
+      .apple-stats-grid { gap: 8px; margin: 12px 0 16px 0; }
+    }
+    .apple-stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+    @media screen and (max-width: 768px) {
+      .apple-stat-card { padding: 10px 10px; }
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+    .stat-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .stat-unit { font-size: 13px; font-weight: 500; color: var(--text-muted); margin-left: 2px; }
+    .stat-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media screen and (max-width: 768px) {
+      .stat-label { font-size: 12px; }
+      .stat-value { font-size: 21px; }
+      .stat-sub { font-size: 11px; }
+    }
+    .text-green { color: var(--color-green); }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 24px;
+      border-bottom: 1px solid var(--border-card);
+      margin-bottom: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 4px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      color: var(--accent-blue);
+      border-bottom-color: var(--accent-blue);
+      font-weight: 600;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .caption-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 0 12px 0;
+    }
+
+    /* TOP 10 Two-Column */
+    .top-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media screen and (max-width: 900px) {
+      .top-grid { grid-template-columns: 1fr; gap: 14px; }
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 4px 0 8px 0;
+    }
+    .top-fund-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.15s ease;
+    }
+    .top-fund-item:hover { box-shadow: var(--shadow-card-hover); }
+    .top-fund-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-fund-title { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+    .top-fund-code {
+      color: var(--color-code);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      margin-right: 4px;
+    }
+    .top-fund-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge-limit-unlimited {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--badge-green-text);
+      background: var(--badge-green-bg);
+      border: 1px solid var(--badge-green-border);
+      padding: 3px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-limit-warning {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--badge-orange-text);
+      background: var(--badge-orange-bg);
+      border: 1px solid var(--badge-orange-border);
+      padding: 3px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-channel-note {
+      color: var(--badge-channel-text);
+      font-weight: 500;
+      background: var(--badge-channel-bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--badge-channel-border);
+    }
+    .tag-dca-active { color: var(--color-green); font-weight: 600; }
+
+    /* Filters Bar */
+    .filters-card {
+      background: var(--bg-control);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media screen and (max-width: 1100px) {
+      .filters-card { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media screen and (max-width: 640px) {
+      .filters-card { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+    }
+    .filter-group { display: flex; flex-direction: column; gap: 4px; }
+    .filter-group label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .filter-control {
+      width: 100%;
+      padding: 7px 10px;
+      font-size: 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-card);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      outline: none;
+    }
+    .filter-control:focus { border-color: var(--accent-blue); }
+
+    /* Guide Expander */
+    details.guide-expander {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    details.guide-expander summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.guide-expander summary::-webkit-details-marker { display: none; }
+    details.guide-expander summary::after { content: "▾"; font-size: 13px; color: var(--text-muted); }
+    details.guide-expander[open] summary::after { content: "▴"; }
+    .expander-guide-content {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      padding-top: 10px;
+    }
+    .guide-divider { margin: 8px 0; border: none; border-top: 1px dashed var(--border-card); }
+
+    /* Desktop Table */
+    .desktop-table-view {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 24px;
+      background: var(--bg-table-wrapper);
+      border: 1px solid var(--border-table-outer);
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+      overflow-x: auto;
+    }
+    .apple-desktop-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    .apple-desktop-table th {
+      background-color: var(--bg-table-th);
+      color: var(--text-table-th);
+      font-weight: 600;
+      padding: 13px 14px;
+      border-bottom: 2px solid var(--border-table-th);
+      border-right: 1px solid var(--border-table-row);
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    .apple-desktop-table th:last-child { border-right: none; }
+    .apple-desktop-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border-table-row);
+      border-right: 1px solid var(--border-table-col);
+      color: var(--text-table);
+      vertical-align: middle;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .apple-desktop-table td:last-child { border-right: none; }
+    .apple-desktop-table tr:nth-child(even) td { background-color: var(--bg-table-even); }
+    .apple-desktop-table tr:hover td { background-color: var(--bg-table-hover); }
+    .apple-desktop-table tr:last-child td { border-bottom: none; }
+
+    .col-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--color-code);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .col-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-all;
+      line-height: 1.4;
+    }
+    .col-index { white-space: nowrap; color: var(--text-secondary); font-weight: 500; }
+    .col-limit { white-space: nowrap; font-weight: 700; color: var(--color-green); }
+    .col-error { white-space: nowrap; font-weight: 500; }
+    .col-return { white-space: nowrap; color: var(--color-red); font-weight: 700; }
+    .col-fee { white-space: nowrap; font-weight: 500; color: var(--text-table); }
+    .dca-status-yes { font-size: 12px; color: var(--color-green); font-weight: 600; margin-top: 3px; }
+    .dca-status-no { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+    .text-empty { color: var(--text-muted); opacity: 0.6; }
+
+    .badge-ms-green, .badge-fee-low {
+      background: var(--badge-green-bg); color: var(--badge-green-text); border: 1px solid var(--badge-green-border);
+      padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    }
+    .badge-ms-orange, .badge-fee-high {
+      background: var(--badge-orange-bg); color: var(--badge-orange-text); border: 1px solid var(--badge-orange-border);
+      padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    }
+    .badge-ms-red {
+      background: var(--badge-red-bg); color: var(--badge-red-text); border: 1px solid var(--badge-red-border);
+      padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    }
+    .badge-ms-gray, .badge-fee-mid {
+      background: var(--badge-gray-bg); color: var(--badge-gray-text); border: 1px solid var(--badge-gray-border);
+      padding: 2px 8px; border-radius: 6px; font-size: 12px;
+    }
+    .col-channel {
+      display: inline-block;
+      background: var(--badge-channel-bg);
+      border: 1px solid var(--badge-channel-border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      color: var(--badge-channel-text);
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    /* Mobile Cards */
+    .mobile-cards-view { display: none; }
+    @media screen and (max-width: 768px) {
+      .desktop-table-view { display: none; }
+      .mobile-cards-view { display: block; }
+    }
+    .apple-fund-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 8px; }
+    .fund-name { font-size: 15px; font-weight: 600; color: var(--text-primary); line-height: 1.4; word-break: break-all; }
+    .fund-code {
+      color: var(--color-code);
+      font-weight: 600;
+      margin-right: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .card-metrics-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .card-channel-note {
+      margin-top: 8px;
+      background: var(--badge-channel-bg);
+      border-left: 3px solid #f59e0b;
+      border-radius: 4px;
+      padding: 6px 10px;
+      color: var(--badge-channel-text);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .limit-val-highlight { color: var(--color-green); font-size: 14px; }
+    .dca-val-highlight { color: var(--color-green); font-size: 13px; font-weight: 600; }
+    .metric-tag {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-weight: 500;
+    }
+    .tag-green { background: var(--badge-green-bg); color: var(--badge-green-text); border: 1px solid var(--badge-green-border); }
+    .tag-orange { background: var(--badge-orange-bg); color: var(--badge-orange-text); border: 1px solid var(--badge-orange-border); }
+    .tag-red { background: var(--badge-red-bg); color: var(--badge-red-text); border: 1px solid var(--badge-red-border); }
+    .tag-gray { background: var(--badge-gray-bg); color: var(--badge-gray-text); border: 1px solid var(--badge-gray-border); }
+
+    .empty-box {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    a.notice-link {
+      color: var(--color-code);
+      text-decoration: none;
+    }
+    a.notice-link:hover { text-decoration: underline; }
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <div class="apple-hero-banner">
+      <div class="apple-hero-body">
+        <div class="apple-hero-headline">小鸡观察基地</div>
+        <div class="apple-hero-subhead">专注美股被动 QDII · 场外额度实时雷达。</div>
+        <div class="apple-hero-ctas">
+          <span class="apple-btn-blue" id="hero-can-buy">今日可买 -- 只标的</span>
+          <span class="apple-btn-secondary">实时监控中 · 🕒 <span id="hero-updated-at">--</span></span>
+          <button type="button" class="apple-btn-secondary refresh-btn" id="btn-refresh" onclick="refreshFromGitHub(true)">🔄 刷新最新</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="apple-stats-grid">
+      <div class="apple-stat-card">
+        <div class="stat-label">今日可买基金</div>
+        <div class="stat-value text-green"><span id="stat-can-buy">--</span> <span class="stat-unit">只</span></div>
+        <div class="stat-sub" id="stat-can-buy-pct">--% 标的开放申购</div>
+      </div>
+      <div class="apple-stat-card">
+        <div class="stat-label">标普500 可买</div>
+        <div class="stat-value"><span id="stat-sp500">--</span> <span class="stat-unit">只</span></div>
+        <div class="stat-sub">支持定投或大额</div>
+      </div>
+      <div class="apple-stat-card">
+        <div class="stat-label">纳斯达克100 可买</div>
+        <div class="stat-value"><span id="stat-ndx">--</span> <span class="stat-unit">只</span></div>
+        <div class="stat-sub">含直销渠道放水</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="tab1">🏆 今日额度最高 TOP 榜</button>
+      <button type="button" class="tab-btn" data-tab="tab2">🟢 额度监控列表</button>
+      <button type="button" class="tab-btn" data-tab="tab3">📜 额度变动历史</button>
+    </div>
+
+    <!-- Tab 1 -->
+    <div id="tab1" class="tab-panel active">
+      <p class="caption-text">🏆 今日各指数可买标的中单日限额最高的前 10 只份额</p>
+      <div class="top-grid">
+        <div>
+          <div class="section-title">🟢 标普500 可用额度最高 TOP 10</div>
+          <div id="sp500-top-list"></div>
+        </div>
+        <div>
+          <div class="section-title">🔵 纳斯达克100 可用额度最高 TOP 10</div>
+          <div id="ndx-top-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2 -->
+    <div id="tab2" class="tab-panel">
+      <p class="caption-text">当前显示 <strong id="filtered-count">0</strong> 只基金（支持实时筛选、搜索与排序）</p>
+
+      <div class="filters-card">
+        <div class="filter-group">
+          <label for="f-buy">⚡ 购买状态</label>
+          <select id="f-buy" class="filter-control">
+            <option value="can_buy">🟢 仅看今日能买 (默认)</option>
+            <option value="unlimited">🟢 仅看能买且不限额</option>
+            <option value="limited">🟡 仅看限额基金</option>
+            <option value="all">⚪ 查看全部标的</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-index">🎯 标的指数</label>
+          <select id="f-index" class="filter-control">
+            <option value="全部">全部</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-share">🏷️ 份额类别</label>
+          <select id="f-share" class="filter-control">
+            <option value="全部">全部</option>
+            <option value="A类">仅看A类</option>
+            <option value="C类">仅看C类</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-company">🏢 基金公司</label>
+          <select id="f-company" class="filter-control">
+            <option value="全部">全部</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-sort">📊 排序依据</label>
+          <select id="f-sort" class="filter-control">
+            <option value="default">默认 (限额优先)</option>
+            <option value="fee">综合年费率最低</option>
+            <option value="return">近1年收益率最高</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-search">🔎 搜索代码/名称</label>
+          <input id="f-search" type="search" class="filter-control" placeholder="例如 021000 或 纳指" />
+        </div>
+      </div>
+
+      <details class="guide-expander">
+        <summary>💡 什么是「相对基准」「综合年费率」与 A/C 选基秘籍？</summary>
+        <div class="expander-guide-content">
+          <b>核心指标解读：</b><br />
+          • <span class="badge-ms-green">极佳 / 跑赢</span> <b>相对基准跑输 &lt; 1.0% 或跑赢</b>：复制精度极高，超额摩擦损耗极小，属于<b>首选优质标的</b>。<br />
+          • <span class="badge-ms-orange">正常</span> <b>跑输 1.0% ~ 2.0%</b>：处于正常的 QDII 外汇与运营摩擦区间。<br />
+          • <span class="badge-ms-red">偏大</span> <b>跑输 &gt; 2.0%</b>：跟踪磨损较大，长期持有易被吃掉收益，需谨慎。<br />
+          • <span class="badge-fee-low">极省</span> <b>综合年费率 &le; 0.35%</b>：管理费+托管费极低，长期定投省出大量收益。<br />
+          • <span class="badge-fee-mid">常规</span> <b>综合年费率 0.35% ~ 0.85%</b>：主流公募指数基金常规费率。<br />
+          • <span class="badge-fee-high">偏高</span> <b>综合年费率 &gt; 0.85%</b>：通常为 C 类（含销售服务费）或老一代高费率 QDII。
+          <hr class="guide-divider" />
+          <b>🎯 场外避坑与实操秘籍：</b><br />
+          • <b>A类 vs C类怎么选？</b> 长期定投持有（&gt; 1年）<b>必选 A 类</b>（无年化销售服务费，长期省大钱）；短期波段（&lt; 1年）选 <b>C 类</b>（免申购费更灵活）。<br />
+          • <b>美元现汇大水管：</b> 若手头有美元现汇，可直接在平台搜索对应基金的<b>【美元现汇份额】</b>，通常不占换汇额度，限额极其充裕！<br />
+          • <b>定投偷渡通道：</b> 若部分基金单笔限额较小，可直接在交易 App 中设置<b>【每日定期定额】</b>，每天自动稳定积攒额度。
+        </div>
+      </details>
+
+      <div id="mobile-cards-view" class="mobile-cards-view"></div>
+      <div class="desktop-table-view">
+        <table class="apple-desktop-table">
+          <thead>
+            <tr>
+              <th style="width:75px;">代码</th>
+              <th style="min-width:180px;">基金名称</th>
+              <th style="width:95px;">标的指数</th>
+              <th style="width:115px;">单日最高限额</th>
+              <th style="min-width:145px;">近1年相对基准 (晨星)</th>
+              <th style="width:90px;">近1年收益</th>
+              <th style="width:105px;">综合年费率</th>
+              <th style="min-width:210px;">💡 直销渠道情报</th>
+            </tr>
+          </thead>
+          <tbody id="desktop-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 3 -->
+    <div id="tab3" class="tab-panel">
+      <p class="caption-text">📜 每日各标的限购额度升降与状态变更明细</p>
+      <div id="history-container"></div>
+    </div>
+
+    <div class="footer-note">Powered by Cloudflare Workers · 数据由自动化雷达定时同步</div>
+  </div>
+
+  <script>
+    const RAW_BASE = "https://raw.githubusercontent.com/ozr2117-design/qdii-quota-monitor/main/data";
+    let state = { funds: [], updated_at: "--", history: [] };
+
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatLimitText(amt) {
+      if (amt >= 999999999) return "不限额 (充足)";
+      if (amt <= 0) return "0 元 (不可买)";
+      if (amt >= 10000) return (amt / 10000).toFixed(1) + " 万元/日";
+      return Math.round(amt).toLocaleString("zh-CN") + " 元/日";
+    }
+
+    function renderTopList(items) {
+      if (!items.length) {
+        return '<div class="empty-box">当前暂无可申购份额</div>';
+      }
+      return items.map((r) => {
+        const amt = r.limit_amount || 0;
+        let amtStr, amtCls;
+        if (amt >= 999999999) {
+          amtStr = "不限额";
+          amtCls = "badge-limit-unlimited";
+        } else if (amt >= 10000) {
+          amtStr = `限额 ${(amt / 10000).toFixed(1)}万/日`;
+          amtCls = "badge-limit-warning";
+        } else {
+          amtStr = `限额 ${Math.round(amt).toLocaleString("zh-CN")}元/日`;
+          amtCls = "badge-limit-warning";
+        }
+        const noteText = r.channel_note ? esc(r.channel_note.replace(/^💡\s*/, "")) : "";
+        const noteBadge = noteText ? `<span class="badge-channel-note">💡 ${noteText}</span>` : "";
+        const dcaTag = r.can_dca ? ' · <span class="tag-dca-active">● 支持定投</span>' : "";
+        return `
+          <div class="top-fund-item">
+            <div class="top-fund-row">
+              <span class="top-fund-title"><span class="top-fund-code">${esc(r.code)}</span> ${esc(r.name)}</span>
+              <span class="${amtCls}">${amtStr}</span>
+            </div>
+            <div class="top-fund-sub">
+              <span>起购: ${esc(r.min_buy || "10")}元</span>
+              ${dcaTag}
+              ${noteBadge}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function populateFilterOptions(funds) {
+      const idxSel = document.getElementById("f-index");
+      const compSel = document.getElementById("f-company");
+      const prevIdx = idxSel.value;
+      const prevComp = compSel.value;
+
+      const indices = Array.from(new Set(funds.map((f) => f.index).filter(Boolean))).sort();
+      idxSel.innerHTML = '<option value="全部">全部</option>' + indices.map((i) => `<option value="${esc(i)}">${esc(i)}</option>`).join("");
+      if (indices.includes(prevIdx)) idxSel.value = prevIdx;
+
+      const companies = Array.from(new Set(funds.map((f) => f.company).filter((c) => c && c !== "--"))).sort();
+      compSel.innerHTML = '<option value="全部">全部</option>' + companies.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      if (companies.includes(prevComp)) compSel.value = prevComp;
+    }
+
+    function renderMonitorList() {
+      const buyFilter = document.getElementById("f-buy").value;
+      const idxFilter = document.getElementById("f-index").value;
+      const shareFilter = document.getElementById("f-share").value;
+      const compFilter = document.getElementById("f-company").value;
+      const sortBy = document.getElementById("f-sort").value;
+      const query = document.getElementById("f-search").value.trim().toLowerCase();
+
+      let list = state.funds.slice();
+      if (buyFilter === "can_buy") list = list.filter((f) => (f.limit_amount || 0) > 0);
+      else if (buyFilter === "unlimited") list = list.filter((f) => (f.limit_amount || 0) >= 999999999);
+      else if (buyFilter === "limited") list = list.filter((f) => (f.limit_amount || 0) > 0 && f.limit_amount < 999999999);
+
+      if (idxFilter !== "全部") list = list.filter((f) => f.index === idxFilter);
+      if (shareFilter !== "全部") list = list.filter((f) => f.share_type === shareFilter);
+      if (compFilter !== "全部") list = list.filter((f) => f.company === compFilter);
+      if (query) {
+        list = list.filter((f) =>
+          (f.code || "").toLowerCase().includes(query) ||
+          (f.name || "").toLowerCase().includes(query) ||
+          (f.company || "").toLowerCase().includes(query)
+        );
+      }
+
+      if (sortBy === "fee") {
+        list.sort((a, b) => (a.total_fee_num ?? 99) - (b.total_fee_num ?? 99));
+      } else if (sortBy === "return") {
+        list.sort((a, b) => (parseFloat(b.syl_1y) || -999) - (parseFloat(a.syl_1y) || -999));
+      }
+
+      document.getElementById("filtered-count").textContent = list.length;
+
+      // Mobile Cards
+      const cardsHtml = list.map((row) => {
+        const noteText = row.channel_note ? esc(row.channel_note.replace(/^💡\s*/, "")) : "";
+        const noteHtml = noteText ? `<div class="card-channel-note">💡 ${noteText}</div>` : "";
+        const diff = row.ms_diff || "--";
+        const evalLabel = row.ms_eval_label || "--";
+        const bType = row.ms_badge_type || "gray";
+        let msTag;
+        if (diff === "--") msTag = '<span class="metric-tag tag-gray">🎯 基准 <b>次新</b></span>';
+        else {
+          const cls = bType === "green" ? "tag-green" : (bType === "orange" ? "tag-orange" : (bType === "red" ? "tag-red" : "tag-gray"));
+          msTag = `<span class="metric-tag ${cls}">🎯 基准 <b>${esc(diff)} (${esc(evalLabel)})</b></span>`;
+        }
+
+        const totalFee = row.total_fee || "--";
+        const feeBadge = row.fee_badge || "normal";
+        let feeTag;
+        if (totalFee === "--") feeTag = '<span class="metric-tag tag-gray">💸 年费 --</span>';
+        else if (feeBadge === "low") feeTag = `<span class="metric-tag tag-green">💸 年费 <b>${esc(totalFee)} (省)</b></span>`;
+        else if (feeBadge === "high") feeTag = `<span class="metric-tag tag-orange">💸 年费 <b>${esc(totalFee)}</b></span>`;
+        else feeTag = `<span class="metric-tag tag-gray">💸 年费 <b>${esc(totalFee)}</b></span>`;
+
+        const syl = row.syl_1y && row.syl_1y !== "--" ? `${esc(row.syl_1y)}%` : "--";
+        const dcaText = row.can_dca ? " · 支持定投" : "";
+
+        return `
+          <div class="apple-fund-card">
+            <div class="card-header">
+              <div class="fund-name"><span class="fund-code">${esc(row.code)}</span> ${esc(row.name)}</div>
+            </div>
+            <div class="card-meta-row">
+              <span>🎯 标的: <b>${esc(row.index)}</b></span>
+              <span>💰 单日限额: <b class="limit-val-highlight">${formatLimitText(row.limit_amount || 0)}</b><span class="dca-val-highlight">${dcaText}</span></span>
+            </div>
+            <div class="card-metrics-row">
+              ${msTag}
+              <span class="metric-tag tag-red">📈 近1年 <b>${syl}</b></span>
+              ${feeTag}
+            </div>
+            ${noteHtml}
+          </div>`;
+      }).join("");
+      document.getElementById("mobile-cards-view").innerHTML = cardsHtml || '<div class="empty-box">没有符合筛选条件的基金</div>';
+
+      // Desktop Table
+      const rowsHtml = list.map((row) => {
+        const noteText = row.channel_note ? esc(row.channel_note.replace(/^💡\s*/, "")) : "";
+        const channelContent = noteText ? `<div class="col-channel">💡 ${noteText}</div>` : '<span class="text-empty">--</span>';
+        const diff = row.ms_diff || "--";
+        const evalLabel = row.ms_eval_label || "--";
+        const bType = row.ms_badge_type || "gray";
+        const tooltip = (row.ms_fund_1y && row.ms_fund_1y !== "--" && row.ms_benchmark_1y && row.ms_benchmark_1y !== "--")
+          ? `近1年: 基金 ${row.ms_fund_1y} vs 指数基准 ${row.ms_benchmark_1y}`
+          : "成立不足1年暂无对比";
+        let msHtml;
+        if (diff === "--") msHtml = `<span class="badge-ms-gray" title="${esc(tooltip)}">次新标的</span>`;
+        else {
+          const bCls = bType === "green" ? "badge-ms-green" : (bType === "orange" ? "badge-ms-orange" : (bType === "red" ? "badge-ms-red" : "badge-ms-gray"));
+          msHtml = `<div title="${esc(tooltip)}" style="display:inline-flex;align-items:center;gap:5px;cursor:help;"><span>${esc(diff)}</span><span class="${bCls}">${esc(evalLabel)}</span></div>`;
+        }
+
+        const totalFee = row.total_fee || "--";
+        const feeTooltip = `管理费: ${row.mgmt_fee || "--"} | 托管费: ${row.custody_fee || "--"} | 销售服务费: ${row.service_fee || "--"}`;
+        let feeHtml;
+        if (totalFee === "--") feeHtml = '<span class="text-empty">--</span>';
+        else {
+          const fb = row.fee_badge || "normal";
+          const fCls = fb === "low" ? "badge-fee-low" : (fb === "high" ? "badge-fee-high" : "badge-fee-mid");
+          const fLbl = fb === "low" ? "极省" : (fb === "high" ? "偏高" : "常规");
+          feeHtml = `<div title="${esc(feeTooltip)}" style="display:inline-flex;align-items:center;gap:5px;cursor:help;"><span>${esc(totalFee)}</span><span class="${fCls}">${fLbl}</span></div>`;
+        }
+
+        const dcaBadge = row.can_dca ? '<div class="dca-status-yes">● 支持定投</div>' : '<div class="dca-status-no">暂停定投</div>';
+        const syl = row.syl_1y && row.syl_1y !== "--" ? `${esc(row.syl_1y)}%` : "--";
+
+        return `
+          <tr>
+            <td class="col-code">${esc(row.code)}</td>
+            <td class="col-name">${esc(row.name)}</td>
+            <td class="col-index">${esc(row.index)}</td>
+            <td class="col-limit"><div>${formatLimitText(row.limit_amount || 0)}</div>${dcaBadge}</td>
+            <td class="col-error">${msHtml}</td>
+            <td class="col-return">${syl}</td>
+            <td class="col-fee">${feeHtml}</td>
+            <td>${channelContent}</td>
+          </tr>`;
+      }).join("");
+      document.getElementById("desktop-table-body").innerHTML = rowsHtml || '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);">没有符合筛选条件的基金</td></tr>';
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("history-container");
+      if (!state.history || !state.history.length) {
+        container.innerHTML = '<div class="empty-box">暂无额度变动记录。</div>';
+        return;
+      }
+      const rows = state.history.slice().reverse().map((r) => {
+        const oldL = r.old_limit || 0;
+        const newL = r.new_limit || 0;
+        const oldStr = oldL >= 999999999 ? "不限额" : (oldL > 0 ? `${Math.round(oldL).toLocaleString("zh-CN")}元/日` : "暂停申购");
+        const newStr = newL >= 999999999 ? "不限额" : (newL > 0 ? `${Math.round(newL).toLocaleString("zh-CN")}元/日` : "暂停申购");
+        let desc;
+        if (newL > oldL) desc = `🟢 放宽：从【${oldStr}】上调至【${newStr}】`;
+        else if (newL < oldL) desc = `🔴 收紧：从【${oldStr}】下调至【${newStr}】`;
+        else desc = `⚪ 状态更新：【${esc(r.old_sgzt || "")}】➔【${esc(r.new_sgzt || "")}】`;
+
+        const notice = r.notice_title
+          ? (r.notice_url ? `<a class="notice-link" href="${esc(r.notice_url)}" target="_blank" rel="noopener">${esc(r.notice_title)}</a>` : esc(r.notice_title))
+          : '<span class="text-empty">--</span>';
+
+        return `
+          <tr>
+            <td style="white-space:nowrap;">${esc(r.time)}</td>
+            <td class="col-code">${esc(r.code)}</td>
+            <td class="col-name">${esc(r.name)}</td>
+            <td class="col-index">${esc(r.index)}</td>
+            <td>${desc}</td>
+            <td>${notice}</td>
+          </tr>`;
+      }).join("");
+      container.innerHTML = `
+        <div class="desktop-table-view" style="display:block;">
+          <table class="apple-desktop-table">
+            <thead>
+              <tr>
+                <th>变动时间</th>
+                <th>代码</th>
+                <th>基金名称</th>
+                <th>标的指数</th>
+                <th>变动说明</th>
+                <th>关联法定公告</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function renderAll() {
+      const funds = state.funds || [];
+      const total = funds.length;
+      const canBuyList = funds.filter((f) => (f.limit_amount || 0) > 0);
+      const sp500Count = canBuyList.filter((f) => f.index === "标普500").length;
+      const ndxCount = canBuyList.filter((f) => f.index === "纳斯达克100" || f.index === "纳斯达克科技").length;
+      const pct = total > 0 ? Math.round((canBuyList.length / total) * 100) : 0;
+
+      document.getElementById("hero-can-buy").textContent = `今日可买 ${canBuyList.length} 只标的`;
+      document.getElementById("hero-updated-at").textContent = state.updated_at || "--";
+      document.getElementById("stat-can-buy").textContent = canBuyList.length;
+      document.getElementById("stat-can-buy-pct").textContent = `${pct}% 标的开放申购`;
+      document.getElementById("stat-sp500").textContent = sp500Count;
+      document.getElementById("stat-ndx").textContent = ndxCount;
+
+      const sortedCanBuy = canBuyList.slice().sort((a, b) => (b.limit_amount || 0) - (a.limit_amount || 0));
+      document.getElementById("sp500-top-list").innerHTML = renderTopList(sortedCanBuy.filter((f) => f.index === "标普500").slice(0, 10));
+      document.getElementById("ndx-top-list").innerHTML = renderTopList(sortedCanBuy.filter((f) => f.index === "纳斯达克100" || f.index === "纳斯达克科技").slice(0, 10));
+
+      populateFilterOptions(funds);
+      renderMonitorList();
+      renderHistory();
+    }
+
+    async function loadLocalData() {
+      try {
+        const [sRes, hRes] = await Promise.all([
+          fetch("./data/fund_status.json?t=" + Date.now()),
+          fetch("./data/history.json?t=" + Date.now())
+        ]);
+        if (sRes.ok) {
+          const s = await sRes.json();
+          state.funds = s.funds || [];
+          state.updated_at = s.updated_at || "--";
+        }
+        if (hRes.ok) {
+          state.history = await hRes.json();
+        }
+        renderAll();
+      } catch (e) {
+        console.error("Failed to load local data:", e);
+      }
+    }
+
+    async function refreshFromGitHub(isManual = false) {
+      const btn = document.getElementById("btn-refresh");
+      if (isManual) {
+        btn.disabled = true;
+        btn.textContent = "⏳ 同步中...";
+      }
+      try {
+        const ts = Date.now();
+        const [sRes, hRes] = await Promise.all([
+          fetch(`${RAW_BASE}/fund_status.json?t=${ts}`),
+          fetch(`${RAW_BASE}/history.json?t=${ts}`)
+        ]);
+        if (sRes.ok) {
+          const s = await sRes.json();
+          if (s.funds && (!state.updated_at || s.updated_at >= state.updated_at || isManual)) {
+            state.funds = s.funds;
+            state.updated_at = s.updated_at || state.updated_at;
+          }
+        }
+        if (hRes.ok) {
+          const h = await hRes.json();
+          if (Array.isArray(h)) state.history = h;
+        }
+        renderAll();
+        if (isManual) {
+          btn.textContent = "✅ 已同步";
+          setTimeout(() => { btn.textContent = "🔄 刷新最新"; btn.disabled = false; }, 1500);
+        }
+      } catch (e) {
+        if (isManual) {
+          btn.textContent = "🔄 刷新最新";
+          btn.disabled = false;
+        }
+      }
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Filters
+    ["f-buy", "f-index", "f-share", "f-company", "f-sort"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", renderMonitorList);
+    });
+    document.getElementById("f-search").addEventListener("input", renderMonitorList);
+
+    // Boot: fast local edge data first, then silent GitHub check for freshest updates
+    loadLocalData().then(() => refreshFromGitHub(false));
+  </script>
+</body>
+</html>

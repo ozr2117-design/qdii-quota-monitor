@@ -43,11 +43,13 @@ jobs:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
         run: |
           python fetcher.py
+          mkdir -p public/data
+          cp -f data/fund_status.json data/history.json public/data/
 
       - name: Commit and Push Changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add data/ public/data/
           git commit -m "Auto update fund quota data [skip ci]" || exit 0
           git push || (git pull --rebase -X ours origin main && git push)
