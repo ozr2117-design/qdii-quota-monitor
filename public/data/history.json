@@ -1,5 +1,57 @@
 [
   {
+    "code": "017641",
+    "name": "摩根标普500指数(QDII)人民币A",
+    "index": "标普500",
+    "old_limit": 10,
+    "old_sgzt": "限大额(单日投资上限10元)",
+    "new_limit": 0,
+    "new_sgzt": "暂停申购(单日投资上限1元)",
+    "time": "2026-12-17 20:32:04",
+    "notice_title": "摩根基金管理(中国)有限公司关于旗下部分基金调整申购、定期定额投资及转换转入业务限制规则的公告",
+    "notice_url": "http://fund.eastmoney.com/gonggao/017641,AN202612171832825313.html",
+    "notice_date": "2026-12-18"
+  },
+  {
+    "code": "019172",
+    "name": "摩根纳斯达克100指数(QDII)人民币A",
+    "index": "纳斯达克100",
+    "old_limit": 10,
+    "old_sgzt": "限大额(单日投资上限10元)",
+    "new_limit": 0,
+    "new_sgzt": "暂停申购(单日投资上限1元)",
+    "time": "2026-12-17 20:32:04",
+    "notice_title": "摩根基金管理(中国)有限公司关于旗下部分基金调整申购、定期定额投资及转换转入业务限制规则的公告",
+    "notice_url": "http://fund.eastmoney.com/gonggao/019172,AN202612171832825313.html",
+    "notice_date": "2026-12-18"
+  },
+  {
+    "code": "019173",
+    "name": "摩根纳斯达克100指数(QDII)人民币C",
+    "index": "纳斯达克100",
+    "old_limit": 10,
+    "old_sgzt": "限大额(单日投资上限10元)",
+    "new_limit": 0,
+    "new_sgzt": "暂停申购(单日投资上限10元)",
+    "time": "2026-12-17 20:32:04",
+    "notice_title": "摩根基金管理(中国)有限公司关于旗下部分基金调整申购、定期定额投资及转换转入业务限制规则的公告",
+    "notice_url": "http://fund.eastmoney.com/gonggao/019173,AN202612171832825313.html",
+    "notice_date": "2026-12-18"
+  },
+  {
+    "code": "019305",
+    "name": "摩根标普500指数(QDII)人民币C",
+    "index": "标普500",
+    "old_limit": 10,
+    "old_sgzt": "限大额(单日投资上限10元)",
+    "new_limit": 0,
+    "new_sgzt": "暂停申购(单日投资上限10元)",
+    "time": "2026-12-17 20:32:04",
+    "notice_title": "摩根基金管理(中国)有限公司关于旗下部分基金调整申购、定期定额投资及转换转入业务限制规则的公告",
+    "notice_url": "http://fund.eastmoney.com/gonggao/019305,AN202612171832825313.html",
+    "notice_date": "2026-12-18"
+  },
+  {
     "code": "160213",
     "name": "国泰纳斯达克100指数",
     "index": "纳斯达克100",
