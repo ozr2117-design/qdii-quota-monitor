@@ -1,5 +1,31 @@
 [
   {
+    "code": "019441",
+    "name": "万家纳斯达克100指数发起式(QDII)A",
+    "index": "纳斯达克100",
+    "old_limit": 0,
+    "old_sgzt": "暂停申购(单日投资上限5元)",
+    "new_limit": 100,
+    "new_sgzt": "限大额(单日投资上限5元)",
+    "time": "2026-12-25 16:31:46",
+    "notice_title": "关于万家纳斯达克100指数型发起式证券投资基金(QDII)调整大额申购(含定期定额投资)业务金额限制的公告",
+    "notice_url": "http://fund.eastmoney.com/gonggao/019441,AN202612111832598295.html",
+    "notice_date": "2026-12-11"
+  },
+  {
+    "code": "016452",
+    "name": "南方纳斯达克100指数发起(QDII)A",
+    "index": "纳斯达克100",
+    "old_limit": 0,
+    "old_sgzt": "暂停申购(单日投资上限10元)",
+    "new_limit": 10,
+    "new_sgzt": "限大额(单日投资上限10元)",
+    "time": "2026-12-25 16:31:46",
+    "notice_title": "",
+    "notice_url": "",
+    "notice_date": ""
+  },
+  {
     "code": "021000",
     "name": "南方纳斯达克100指数发起(QDII)I",
     "index": "纳斯达克100",
