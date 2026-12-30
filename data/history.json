@@ -1,5 +1,31 @@
 [
   {
+    "code": "019736",
+    "name": "宝盈纳斯达克100指数发起(QDII)A人民币",
+    "index": "纳斯达克100",
+    "old_limit": 10,
+    "old_sgzt": "限大额(单日投资上限10元)",
+    "new_limit": 0,
+    "new_sgzt": "暂停申购(单日投资上限10元)",
+    "time": "2026-12-30 15:15:06",
+    "notice_title": "宝盈纳斯达克100指数型发起式证券投资基金(QDII)暂停申购、定期定额投资业务的公告",
+    "notice_url": "http://fund.eastmoney.com/gonggao/019736,AN202612301833337466.html",
+    "notice_date": "2026-12-30"
+  },
+  {
+    "code": "019737",
+    "name": "宝盈纳斯达克100指数发起(QDII)C人民币",
+    "index": "纳斯达克100",
+    "old_limit": 10,
+    "old_sgzt": "限大额(单日投资上限10元)",
+    "new_limit": 0,
+    "new_sgzt": "暂停申购(单日投资上限10元)",
+    "time": "2026-12-30 15:15:06",
+    "notice_title": "宝盈纳斯达克100指数型发起式证券投资基金(QDII)暂停申购、定期定额投资业务的公告",
+    "notice_url": "http://fund.eastmoney.com/gonggao/019737,AN202612301833337466.html",
+    "notice_date": "2026-12-30"
+  },
+  {
     "code": "022523",
     "name": "天弘标普500发起(QDII-FOF)D",
     "index": "标普500",
